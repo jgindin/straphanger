@@ -22,7 +22,7 @@ kotlinx-coroutines = "1.11.0"
 kotlinx-serialization = "1.13.0"
 kotlinx-datetime = "0.8.0"
 kotlinx-io = "0.9.3"
-ktor = "3.6.1"
+ktor = "3.6.2"
 play-services-location = "21.4.0"
 # Same ktfmt Gradle plugin as the zmanim app (0.27.0 bundles the ktfmt 0.64 engine).
 ktfmtGradle = "0.28.0"
