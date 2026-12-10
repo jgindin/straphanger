@@ -33,6 +33,7 @@ import com.straphanger.app.data.commute.CommuteTap
 import com.straphanger.app.data.commute.StationComplex
 import com.straphanger.app.data.commute.minutesText
 import com.straphanger.app.data.commute.stationComplexes
+import com.straphanger.app.data.gtfs.GeoPoint
 import com.straphanger.app.data.gtfs.SubwayNetworkData
 import com.straphanger.app.data.local.FavoriteStationsStore
 import com.straphanger.app.data.local.InMemoryFavoriteStationsStore
@@ -57,7 +58,11 @@ private const val STALE_AFTER_SECONDS = 90L
  * Live arrivals at a station and the MTA's current service alerts. [fetch] reads the feeds; it is
  * called when the screen opens, when a station is picked, every 30 seconds while the screen is
  * showing, and on "Refresh". A [tap] ("See trains") is applied once, then reported through
- * [onTapConsumed], so a rider's "Show all" sticks. [nowEpochSeconds] is the clock.
+ * [onTapConsumed], so a rider's "Show all" sticks. [nowEpochSeconds] is the clock. [nearbyLocation]
+ * says roughly where the rider is (null when unknown); it is asked when the screen opens and on a
+ * refresh (a pull or the button), not every 30 seconds, and the stations near there show at the
+ * top. The nearest one opens by itself unless the rider has already picked a station, is searching
+ * or a tap is pending; it only selects the station, leaving the search and filter alone.
  */
 @Composable
 internal fun StatusScreen(
@@ -68,6 +73,7 @@ internal fun StatusScreen(
   tap: CommuteTap? = null,
   onTapConsumed: () -> Unit = {},
   commutes: CommuteControls = CommuteControls(),
+  nearbyLocation: suspend () -> GeoPoint? = { null },
 ) {
   val complexes = remember(network) { stationComplexes(network) }
   var query by rememberSaveable { mutableStateOf("") }
@@ -81,22 +87,26 @@ internal fun StatusScreen(
   var pulledAt by remember { mutableStateOf<Long?>(null) }
   val commuteUi = rememberCommuteUi(commutes, complexes)
   val now = rememberClock(nowEpochSeconds)
-  TapEffect(tap, onTapConsumed) {
-    selectedId = it.complexId
-    filter = StatusFilter(it.routeId.removeSuffix("X"), it.direction)
+  val pick = { id: String ->
+    selectedId = id
+    filter = null
     query = ""
   }
-  RefreshFeedEffect(selected, refreshRequests, fetch, nowEpochSeconds, { state }) {
-    result,
-    forRequest ->
-    state = result
-    if (pulledAt?.let { forRequest >= it } == true) pulledAt = null
+  val nearby =
+    rememberNearby(network, complexes, nearbyLocation, refreshRequests, { selectedId = it }) {
+      selectedId == null && tap == null && query.isBlank()
+    }
+  TapEffect(tap, onTapConsumed) {
+    pick(it.complexId)
+    filter = StatusFilter(it.routeId.removeSuffix("X"), it.direction)
   }
-  PullToRefreshList(
-    pulledAt != null,
-    onRefresh = { pulledAt = ++refreshRequests },
-  ) {
+  RefreshFeedEffect(selected, refreshRequests, fetch, nowEpochSeconds, { state }) { result, req ->
+    state = result
+    if (pulledAt?.let { req >= it } == true) pulledAt = null
+  }
+  PullToRefreshList(pulledAt != null, onRefresh = { pulledAt = ++refreshRequests }) {
     item { Spacer(Modifier.height(6.dp)) }
+    if (nearby.isNotEmpty()) item(key = "near_you") { NearYouCard(nearby, pick) }
     commutesSection(commuteUi)
     stationList(
       complexes,
@@ -104,10 +114,7 @@ internal fun StatusScreen(
       selected,
       query,
       onQueryChange = { query = it },
-      onPick = { id ->
-        selectedId = id
-        filter = null
-      },
+      onPick = pick,
     ) { complex ->
       ArrivalsCard(
         complex,

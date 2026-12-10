@@ -23,6 +23,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.straphanger.app.data.commute.Commute
 import com.straphanger.app.data.commute.InMemoryCommuteStore
+import com.straphanger.app.data.gtfs.GeoPoint
 import com.straphanger.app.data.local.InMemoryFavoriteStationsStore
 import com.straphanger.app.data.local.InMemoryPersistenceBackend
 import com.straphanger.app.data.local.RidePersistenceBackend
@@ -106,6 +107,9 @@ abstract class AppScreenTest {
   }
   protected var realtimeNow: Long = 1_800_000_000L
 
+  /** Where the platform says the rider is, for "Near you"; unknown by default. */
+  protected var nearbyLocation: suspend () -> GeoPoint? = { null }
+
   /** Where the Status tab keeps starred stations; a test can seed it or read it back. */
   protected var favorites = InMemoryFavoriteStationsStore()
 
@@ -144,6 +148,7 @@ abstract class AppScreenTest {
             fetchRealtime = { realtime(it) },
             nowEpochSeconds = { realtimeNow },
             favoriteStations = favorites,
+            nearbyLocation = { nearbyLocation() },
             commutes =
               CommuteControls(
                 commuteStore,

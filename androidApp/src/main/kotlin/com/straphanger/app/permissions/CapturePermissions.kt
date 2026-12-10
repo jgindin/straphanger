@@ -14,6 +14,10 @@ object CapturePermissions {
   fun fineLocationGranted(context: Context): Boolean =
     granted(context, Manifest.permission.ACCESS_FINE_LOCATION)
 
+  /** Coarse or fine location, either of which is enough for "Near you" on the Status tab. */
+  fun anyLocationGranted(context: Context): Boolean =
+    granted(context, Manifest.permission.ACCESS_COARSE_LOCATION) || fineLocationGranted(context)
+
   /** Always true before Android 10, where foreground location also covers the background. */
   fun backgroundLocationGranted(context: Context): Boolean =
     Build.VERSION.SDK_INT < Build.VERSION_CODES.Q ||
