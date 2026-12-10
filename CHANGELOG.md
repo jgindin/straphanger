@@ -3,6 +3,10 @@
 Newest first. The version matches `version.properties`. The Play release notes for each version go
 in `androidApp/src/main/play/release-notes/en-US/default.txt` (500 characters at most).
 
+## 0.40 (not yet released)
+
+- Status shows the stations near you and opens the nearest one. When the app already has location permission (from station geofences), a "Near you" card at the top of Status lists up to two stations within 400 m with their lines and distance ("150 m"); tap one to see its trains. The nearest opens by itself when you haven't picked a station yet, and never replaces one you picked. The location is looked up when Status opens and when you refresh it. Without permission, with location off or with no station nearby, Status looks as before. The app does not ask for permission for this.
+
 ## 0.37 (not yet released)
 
 - Fix: a ride with a change no longer guesses the local for its first leg. Each leg's express or local guess now uses that leg's own share of the ride's time, not the whole ride's, so 14 St to 242 St by the A and then the 1 is stored on the A, not the C.

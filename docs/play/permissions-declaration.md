@@ -6,6 +6,10 @@ Play Console > App content > Sensitive app permissions > Location permissions in
 
 Straphanger records the subway rides a user takes. With passive capture turned on, the app registers geofences around nearby subway stations. When the user enters a station, Android wakes the app, which saves the entry. When the user enters a second station at subway speed, the app records a ride between the two stations.
 
+## Foreground use on the Status tab
+
+When location is already granted for passive capture, the Status tab also reads the phone's approximate current location while it is open (when it opens and when the rider refreshes it) to list the subway stations within about 400 m and open the nearest one. This is a foreground use only, needs no extra permission, and never asks for one; the location stays on the device.
+
 ## Why background location is needed
 
 Riders do not keep the app open on a train. The station entry has to be noticed while the app is closed or the phone is in a pocket. Foreground location cannot do this, so without background location the passive capture feature does not work. The user can still log rides by hand and import Google Maps data without it.

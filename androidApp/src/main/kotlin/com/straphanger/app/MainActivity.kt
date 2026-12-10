@@ -34,6 +34,7 @@ import com.straphanger.app.data.commute.Commute
 import com.straphanger.app.data.commute.CommuteStore
 import com.straphanger.app.data.local.FavoriteStationsStore
 import com.straphanger.app.data.local.FileFavoriteStationsStore
+import com.straphanger.app.location.NearbyLocation
 import com.straphanger.app.permissions.CapturePermissions
 import com.straphanger.app.permissions.rememberPassiveCapturePermissionRequest
 import com.straphanger.app.permissions.rememberPostNotificationsPermissionRequest
@@ -136,6 +137,7 @@ class MainActivity : ComponentActivity() {
       onFirstCommuteCreated = requestCommuteNotifications,
       onOpenExactAlarmSettings = ::openExactAlarmSettings,
       use24HourTime = use24HourTime.value,
+      nearbyLocation = { NearbyLocation.read(this) },
       licensesContent = {
         val libraries by produceLibraries(R.raw.aboutlibraries)
         LibrariesContainer(libraries)

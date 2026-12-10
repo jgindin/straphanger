@@ -115,6 +115,12 @@ On an emulator, `scripts/dev/simulate-passive-ride.sh` moves the emulated GPS fr
 1. Tap the gear, then **Settings > Your data > Export backup**. Choose a place in Files.
 2. Delete a ride, then import the backup file. The ride comes back and nothing is duplicated.
 
+## Check 5: "Near you" on Status
+
+1. With location allowed (Check 2's setup), stand near a station entrance, open the app and go to Status. Within a few seconds a "Near you" card lists that station (and maybe one more) with a distance, and its arrivals open below the search.
+2. Pick a different station from the list, then pull the list down to refresh. The card updates, but the station you picked stays open.
+3. In Android settings, remove the app's location permission (or turn location off) and reopen Status. There is no card and no prompt.
+
 ## Reporting results
 
 For each check write pass or fail. For a fail, send the logcat output named above, your phone model and Android version, and the steps you did. The three things most likely to need a tweak are the notification text format, geofence radius indoors, and battery-saver behavior.

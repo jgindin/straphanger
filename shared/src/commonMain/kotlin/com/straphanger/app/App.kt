@@ -33,6 +33,7 @@ import com.straphanger.app.data.commute.Commute
 import com.straphanger.app.data.commute.CommuteStore
 import com.straphanger.app.data.commute.CommuteTap
 import com.straphanger.app.data.commute.InMemoryCommuteStore
+import com.straphanger.app.data.gtfs.GeoPoint
 import com.straphanger.app.data.gtfs.SubwayGraphEngine
 import com.straphanger.app.data.local.CompleteRideRecord
 import com.straphanger.app.data.local.FavoriteStationsStore
@@ -92,6 +93,8 @@ import kotlinx.coroutines.launch
  * @param commuteAccess whether notifications and exact alarms are allowed right now.
  * @param onFirstCommuteCreated called when the first commute is saved, to ask for permissions.
  * @param onOpenExactAlarmSettings opens the system screen for allowing exact alarms.
+ * @param nearbyLocation roughly where the rider is, for the Status tab's "Near you"; null when it
+ *   isn't known (no permission, location off, no fix).
  * @param use24HourTime whether commute times show as "17:30" rather than "5:30 PM", following the
  *   phone's setting.
  * @param captureRuntime the process-wide ride capture runtime the background receivers share; when
@@ -123,6 +126,7 @@ fun App(
   onFirstCommuteCreated: () -> Unit = {},
   onOpenExactAlarmSettings: () -> Unit = {},
   use24HourTime: Boolean = false,
+  nearbyLocation: suspend () -> GeoPoint? = { null },
 ) {
   val realtime = remember { RealtimeFeedClient.mta() }
   require(backend != null || captureRuntime != null) { "App needs a backend or a captureRuntime" }
@@ -159,6 +163,7 @@ fun App(
         onOpenNotificationSettings,
         use24HourTime,
       ),
+      nearbyLocation,
     ),
   )
 }
@@ -309,6 +314,8 @@ internal class PlatformHooks(
   /** Where the Status tab keeps the stations the rider starred. */
   val favoriteStations: FavoriteStationsStore = InMemoryFavoriteStationsStore(),
   val commutes: CommuteControls = CommuteControls(),
+  /** Roughly where the rider is, for the Status tab's "Near you"; null when it isn't known. */
+  val nearbyLocation: suspend () -> GeoPoint? = { null },
 )
 
 /** The loading message, the pushed screen on top, or the active tab. */
@@ -462,6 +469,7 @@ private fun TabContent(
         commuteTap,
         onCommuteTapConsumed,
         platform.commutes,
+        platform.nearbyLocation,
       )
     AppTab.RIDES -> RidesTab(viewModel, uiState, graphEngine, ridesTab)
   }
