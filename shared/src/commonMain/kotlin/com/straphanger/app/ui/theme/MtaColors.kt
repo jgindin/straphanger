@@ -43,24 +43,12 @@ object MtaColors {
   /** The background behind an unlocked achievement. */
   val SuccessContainer = Color(0xFF192822)
 
-  val UnriddenTrack = Color(0xFF7A869F)
-  val UnriddenStation = Color(0xFFC3CCDD)
-
-  // The basemap under the map: water a visible dark blue, land a lighter charcoal than the app
-  // background, parks a muted green, and roads between land and the unridden track so they never
-  // read as subway lines. MapColorsTest checks the contrast ratios.
-  val BasemapWater = Color(0xFF123456)
-  val BasemapLand = Color(0xFF2A2F3A)
-  val BasemapPark = Color(0xFF2B4A38)
-  val BasemapArterial = Color(0xFF383F4E)
-  val BasemapHighway = Color(0xFF465068)
-
   /** Filled-button green; white text on it is 5.5:1 (the line green 0xFF00933C gives 4.0:1). */
   val ActionGreen = Color(0xFF007A33)
 
   /**
-   * [line] lightened when it is dark enough to vanish into the dark basemap, as the A, C and E
-   * blues do.
+   * [line] lightened when it is dark enough to vanish into the dark map, as the A, C and E blues
+   * do. [MapPalette.lineColor] applies it on the dark map only.
    */
   fun mapLineColor(line: Color): Color =
     if (line.luminance() >= MAP_LINE_MIN_LUMINANCE) line else lerp(line, Color.White, 0.4f)
@@ -124,16 +112,6 @@ object MtaColors {
       "R",
       "W" -> Color(0xFF000000)
       else -> Color(0xFFFFFFFF)
-    }
-  }
-
-  fun heatmapColorForCount(rideCount: Int): Color {
-    return when {
-      rideCount <= 0 -> UnriddenTrack
-      rideCount == 1 -> Color(0xFF00E5FF) // Cyan (1 ride)
-      rideCount in 2..3 -> Color(0xFF00E676) // Green (2-3 rides)
-      rideCount in 4..5 -> Color(0xFFFFD600) // Gold (4-5 rides)
-      else -> Color(0xFFFF1744) // Red (6+ rides)
     }
   }
 }

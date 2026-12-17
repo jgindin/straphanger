@@ -31,7 +31,8 @@ class BasemapPathsTest {
     val screen = paths.roadsOnScreen(paths.highways, viewport)
     val bounds = screen.getBounds()
     assertEquals(unit.left * 2000f - 300f, bounds.left, 0.5f)
-    assertEquals(unit.bottom * 4000f - 50f, bounds.bottom, 0.5f)
+    // One scale for x and y: the shorter side (1000) times the zoom.
+    assertEquals(unit.bottom * 2000f - 50f, bounds.bottom, 0.5f)
     // The same scratch path every frame; the unit-square path is left as it was.
     assertSame(screen, paths.roadsOnScreen(paths.arterials, viewport))
     assertEquals(unit, paths.highways.getBounds())

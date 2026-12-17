@@ -25,7 +25,7 @@ import com.straphanger.app.ui.StraphangerViewModel
 import com.straphanger.app.ui.map.MapViewport
 import com.straphanger.app.ui.map.initialMapView
 import com.straphanger.app.ui.map.projectGeometry
-import com.straphanger.app.ui.theme.MtaColors
+import com.straphanger.app.ui.theme.MapPalette
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.emptyFlow
@@ -108,10 +108,11 @@ class MapAndStatsScreenTest : AppScreenTest() {
     openTab("MAP")
     composeRule.waitUntil(timeoutMillis = 5_000) { vm.uiState.value.basemap != null }
     composeRule.onNodeWithTag("map_basemap_toggle").assertDoesNotExist()
-    // The opening view shows the whole network, so land, water and parks all appear.
-    assertTrue(canvasPixels(MtaColors.BasemapWater) > 10_000)
-    assertTrue(canvasPixels(MtaColors.BasemapLand) > 10_000)
-    assertTrue(canvasPixels(MtaColors.BasemapPark) > 500)
+    // The opening view shows the whole network, so land, water and parks all appear; the test
+    // device is in light mode, so the map is the paper one.
+    assertTrue(canvasPixels(MapPalette.Light.water) > 10_000)
+    assertTrue(canvasPixels(MapPalette.Light.land) > 10_000)
+    assertTrue(canvasPixels(MapPalette.Light.park) > 500)
   }
 
   @Test
