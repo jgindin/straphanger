@@ -2,6 +2,7 @@ package com.straphanger.app.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
@@ -25,3 +26,14 @@ internal val StraphangerTypography =
 
 /** Tabular (fixed-width) digits, so live minutes, ages and stats don't jiggle as they change. */
 internal fun TextStyle.tabular(): TextStyle = copy(fontFeatureSettings = "tnum")
+
+/**
+ * Station names drawn on the map canvas, small like the MTA map's. They sit under a halo and are
+ * not body text, so they may be smaller than the type scale.
+ */
+internal val MapStationNameStyle =
+  TextStyle(fontSize = 10.sp, fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Medium)
+
+/** The letter on a route bullet drawn on the map canvas at a terminal. */
+internal val MapBulletStyle =
+  TextStyle(fontSize = 7.sp, fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.ExtraBold)

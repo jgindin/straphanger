@@ -2,14 +2,19 @@ package com.straphanger.app.ui.map
 
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import com.straphanger.app.data.gtfs.SubwayNetworkData
 import com.straphanger.app.data.gtfs.SubwayStation
 import kotlin.math.hypot
 
+/** A station on the unit square; [index] is its place in [PreProjectedMapGeometry.stations]. */
 internal data class ProjectedStation(
   val station: SubwayStation,
   val normX: Float,
   val normY: Float,
+  val index: Int = 0,
+  /** A real transfer ([transferHubs]): shown zoomed out, named early and drawn a little larger. */
+  val isHub: Boolean = false,
 )
 
 internal data class ProjectedSegment(
@@ -20,11 +25,33 @@ internal data class ProjectedSegment(
   val startY: Float,
   val endX: Float,
   val endY: Float,
-)
+  val fromStationId: String = "",
+  val toStationId: String = "",
+  /** One strand per trunk colour, worked out once when the geometry is built. */
+  val strands: List<TrackStrand> = trackStrands(routes),
+  /**
+   * The unit normal the strands are offset along, turned (by `orderSigns`) so that a corridor's
+   * strands keep their order from segment to segment. The projection has one scale for x and y, so
+   * it is the same direction on screen.
+   */
+  val normalX: Float = 0f,
+  val normalY: Float = 0f,
+) {
+  /** The single centred strand drawn in heatmap mode, carrying every route of the segment. */
+  val centreStrand: TrackStrand = TrackStrand(Color.Unspecified, routes.toSet(), 0f)
+}
 
 internal data class PreProjectedMapGeometry(
   val stations: List<ProjectedStation>,
   val segments: List<ProjectedSegment>,
+  /**
+   * The stops of each multi-stop complex, as indices into [stations] ordered along the complex's
+   * longer side, joined on the map by a transfer bar.
+   */
+  val transfers: List<IntArray> = emptyList(),
+  val terminals: List<RouteTerminal> = emptyList(),
+  /** For each station, how many lines stop in its complex: big hubs win label space. */
+  val complexRouteCounts: IntArray = IntArray(stations.size) { 1 },
 )
 
 // The bounding box of the five boroughs.
@@ -57,10 +84,10 @@ private fun normY(lat: Double): Float = projectLat(lat).coerceIn(MIN_NORM, MAX_N
 internal fun projectGeometry(network: SubwayNetworkData): PreProjectedMapGeometry {
   val stById = network.stations.associateBy { it.id }
   val projStations =
-    network.stations.map { st ->
-      ProjectedStation(station = st, normX = normX(st.lng), normY = normY(st.lat))
+    network.stations.mapIndexed { i, st ->
+      ProjectedStation(station = st, normX = normX(st.lng), normY = normY(st.lat), index = i)
     }
-  val projSegments =
+  val baseSegments =
     network.segments.mapNotNull { seg ->
       val a = stById[seg.fromStationId]
       val b = stById[seg.toStationId]
@@ -74,10 +101,36 @@ internal fun projectGeometry(network: SubwayNetworkData): PreProjectedMapGeometr
           startY = normY(a.lat),
           endX = normX(b.lng),
           endY = normY(b.lat),
+          fromStationId = a.id,
+          toStationId = b.id,
         )
     }
-  return PreProjectedMapGeometry(projStations, projSegments)
+  val signs = orderSigns(baseSegments)
+  val projSegments = baseSegments.mapIndexed { i, seg ->
+    val (nx, ny) = baseNormal(seg)
+    seg.copy(normalX = nx * signs[i], normalY = ny * signs[i])
+  }
+  val hubs = transferHubs(network.stations, projSegments)
+  val stations = projStations.map { it.copy(isHub = hubs[it.index]) }
+  val routesByComplex =
+    network.stations
+      .groupBy { it.complexId }
+      .mapValues { (_, sts) -> sts.flatMap { it.daytimeRoutes }.toSet().size }
+  return PreProjectedMapGeometry(
+    stations = stations,
+    segments = projSegments,
+    transfers = transferGroups(stations),
+    terminals = routeTerminals(network, stations.associateBy { it.station.id }),
+    complexRouteCounts =
+      IntArray(stations.size) { routesByComplex[network.stations[it].complexId] ?: 1 },
+  )
 }
+
+/**
+ * The pixels one unit of the projection spans at zoom 1 on a [width] by [height] canvas: the
+ * shorter side, the same for x and y, so the geography is not stretched.
+ */
+internal fun unitPixels(width: Float, height: Float): Float = minOf(width, height)
 
 /** Maps projected coordinates to screen pixels for a canvas of [width] by [height]. */
 internal class MapViewport(
@@ -86,8 +139,11 @@ internal class MapViewport(
   val zoom: Float,
   val pan: Offset,
 ) {
+  /** Screen pixels per projected unit, for x and y alike. */
+  val scale: Float = unitPixels(width, height) * zoom
+
   fun toScreen(normX: Float, normY: Float): Offset =
-    Offset(normX * width * zoom + pan.x, normY * height * zoom + pan.y)
+    Offset(normX * scale + pan.x, normY * scale + pan.y)
 
   /** True when both ends lie beyond the same edge of the canvas, widened by [margin]. */
   fun isSegmentOffscreen(start: Offset, end: Offset, margin: Float): Boolean =
@@ -151,12 +207,13 @@ internal fun fitView(bounds: MapBounds, width: Float, height: Float, insets: Ins
   val availableH = (height - insets.top - insets.bottom).coerceAtLeast(1f)
   val spanX = (bounds.maxX - bounds.minX).coerceAtLeast(MIN_SPAN)
   val spanY = (bounds.maxY - bounds.minY).coerceAtLeast(MIN_SPAN)
-  val zoom = minOf(availableW / (spanX * width), availableH / (spanY * height))
+  val unit = unitPixels(width, height)
+  val zoom = minOf(availableW / (spanX * unit), availableH / (spanY * unit))
   val centreX = insets.left + availableW / 2
   val centreY = insets.top + availableH / 2
   val midX = (bounds.minX + bounds.maxX) / 2
   val midY = (bounds.minY + bounds.maxY) / 2
-  return MapView(zoom, Offset(centreX - midX * width * zoom, centreY - midY * height * zoom))
+  return MapView(zoom, Offset(centreX - midX * unit * zoom, centreY - midY * unit * zoom))
 }
 
 private const val MIN_SPAN = 0.01f

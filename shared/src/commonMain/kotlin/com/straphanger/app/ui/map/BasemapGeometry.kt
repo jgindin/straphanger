@@ -55,8 +55,8 @@ internal class BasemapPaths(basemap: ProjectedBasemap) {
   /** [roads] in screen pixels for [viewport]; valid until the next call. */
   fun roadsOnScreen(roads: Path, viewport: MapViewport): Path {
     toScreen.reset()
-    toScreen.values[Matrix.ScaleX] = viewport.width * viewport.zoom
-    toScreen.values[Matrix.ScaleY] = viewport.height * viewport.zoom
+    toScreen.values[Matrix.ScaleX] = viewport.scale
+    toScreen.values[Matrix.ScaleY] = viewport.scale
     toScreen.values[Matrix.TranslateX] = viewport.pan.x
     toScreen.values[Matrix.TranslateY] = viewport.pan.y
     screenRoads.reset()

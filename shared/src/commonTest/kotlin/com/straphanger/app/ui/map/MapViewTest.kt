@@ -24,7 +24,7 @@ class MapViewTest {
     val centre = Offset(540f, 900f)
     // The map point under the centre before zooming.
     val nx = (centre.x - view.pan.x) / (1080f * view.zoom)
-    val ny = (centre.y - view.pan.y) / (1800f * view.zoom)
+    val ny = (centre.y - view.pan.y) / (1080f * view.zoom)
 
     val zoomedIn = view.zoomedAbout(1.25f, centre, min, max)
     val zoomedOut = view.zoomedAbout(1 / 1.25f, centre, min, max)
@@ -39,7 +39,7 @@ class MapViewTest {
     val view = MapView(1f, Offset(30f, -20f))
     val focal = Offset(200f, 1400f)
     val nx = (focal.x - view.pan.x) / (1080f * view.zoom)
-    val ny = (focal.y - view.pan.y) / (1800f * view.zoom)
+    val ny = (focal.y - view.pan.y) / (1080f * view.zoom)
 
     val pinched = view.zoomedAbout(2.5f, focal, min, max)
 

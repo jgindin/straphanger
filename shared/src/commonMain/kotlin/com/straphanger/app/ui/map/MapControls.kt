@@ -27,6 +27,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.boundsInParent
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -46,6 +49,7 @@ import org.jetbrains.compose.resources.painterResource
 import straphanger.shared.generated.resources.Res
 import straphanger.shared.generated.resources.ic_add
 import straphanger.shared.generated.resources.ic_check
+import straphanger.shared.generated.resources.ic_info
 import straphanger.shared.generated.resources.ic_remove
 
 /** The route filter bar's lines, in the MTA's trunk order. */
@@ -85,8 +89,14 @@ internal fun BoxScope.MapControlsOverlay(
   uiState: StraphangerUiState,
   onColorModeChange: (MapColorMode) -> Unit,
   onRouteFilterSelect: (String?) -> Unit,
+  onBounds: (Rect) -> Unit = {},
 ) {
-  Column(modifier = Modifier.fillMaxWidth().padding(Spacing.md).align(Alignment.TopCenter)) {
+  Column(
+    modifier =
+      Modifier.fillMaxWidth().padding(Spacing.md).align(Alignment.TopCenter).onGloballyPositioned {
+        onBounds(it.boundsInParent())
+      },
+  ) {
     Column(
       modifier =
         Modifier.fillMaxWidth()
@@ -180,19 +190,25 @@ private fun RouteFilterBar(selectedRoute: String?, onRouteFilterSelect: (String?
   }
 }
 
-/** The + and − buttons. */
+/** The + and − buttons, and the legend button under them. */
 @Composable
 internal fun BoxScope.MapSideControls(
   onZoomIn: () -> Unit,
   onZoomOut: () -> Unit,
+  onLegend: () -> Unit,
+  onBounds: (Rect) -> Unit = {},
 ) {
   Column(
-    modifier = Modifier.align(Alignment.CenterEnd).padding(end = Spacing.md),
+    modifier =
+      Modifier.align(Alignment.CenterEnd).padding(end = Spacing.md).onGloballyPositioned {
+        onBounds(it.boundsInParent())
+      },
     verticalArrangement = Arrangement.spacedBy(Spacing.sm),
     horizontalAlignment = Alignment.End,
   ) {
     ZoomButton(Res.drawable.ic_add, "Zoom in", onZoomIn, "map_zoom_in")
     ZoomButton(Res.drawable.ic_remove, "Zoom out", onZoomOut, "map_zoom_out")
+    ZoomButton(Res.drawable.ic_info, "Map legend", onLegend, "map_legend_button")
   }
 }
 
