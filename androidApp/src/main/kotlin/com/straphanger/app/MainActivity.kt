@@ -2,7 +2,6 @@ package com.straphanger.app
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -10,9 +9,7 @@ import android.provider.Settings
 import android.text.format.DateFormat
 import android.util.Log
 import androidx.activity.ComponentActivity
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -59,11 +56,7 @@ class MainActivity : ComponentActivity() {
   private var commuteIds: Set<String> = emptySet()
 
   override fun onCreate(savedInstanceState: Bundle?) {
-    // The app is always dark, so the system bar icons are always light.
-    enableEdgeToEdge(
-      statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
-      navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
-    )
+    followSystemBars()
     super.onCreate(savedInstanceState)
     FileKit.init(this)
     // A recreation (rotation) must not record the shared route again, nor reopen the ride and force

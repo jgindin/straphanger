@@ -20,9 +20,9 @@ import com.straphanger.app.data.local.CompleteRideRecord
 import com.straphanger.app.data.local.RouteChoice
 import com.straphanger.app.ui.SectionCard
 import com.straphanger.app.ui.countOf
-import com.straphanger.app.ui.theme.MtaColors
 import com.straphanger.app.ui.theme.Spacing
 import com.straphanger.app.ui.theme.confirmButtonColors
+import com.straphanger.app.ui.theme.extendedColors
 import com.straphanger.app.ui.theme.quietButtonColors
 
 /**
@@ -51,12 +51,12 @@ internal fun NeedsReviewBanner(
   SectionCard(
     spacing = 8.dp,
     modifier = Modifier.testTag("needs_review_banner"),
-    background = MtaColors.WarningContainer,
-    borderColor = MtaColors.Warning,
+    background = extendedColors.warningContainer,
+    borderColor = extendedColors.warning,
   ) {
     Text(
       text = "Needs review: ${countOf(rides.size, "ride")}",
-      color = MtaColors.Warning,
+      color = extendedColors.warning,
       style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
     )
     rides.forEach { rec ->
@@ -64,7 +64,7 @@ internal fun NeedsReviewBanner(
       Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
           text = rideWhen(rec.ride.startTimeEpochMs, rec.ride.endTimeEpochMs),
-          color = MtaColors.Warning,
+          color = extendedColors.warning,
           style = MaterialTheme.typography.labelLarge,
           modifier = Modifier.testTag("review_when_${rec.ride.rideId}"),
         )

@@ -3,6 +3,10 @@
 Newest first. The version matches `version.properties`. The Play release notes for each version go
 in `androidApp/src/main/play/release-notes/en-US/default.txt` (500 characters at most).
 
+## 0.42 (not yet released)
+
+- The app follows your phone's light or dark setting. In light mode every screen is light, calm like the paper map: warm off-white backgrounds, white cards and near-black text, with MTA blue for buttons, links and selections. The map's controls, chips, legend and station sheet are light on the light map, and the status and navigation bar icons turn dark to match. Dark mode looks as before.
+
 ## 0.41 (not yet released)
 
 - The map takes after the MTA map: a light paper map in light mode, a matching dark one in dark mode, parallel lines where they share track, station names, and a legend. Lines keep their official colours; the ones you have ridden are in full colour and the rest are lighter and thinner (the glow is gone). Where lines of different colours share track, each colour is its own strand, side by side, and the strands keep their order from one station to the next along a shared corridor. Stations are small white dots with an outline, the stops of one station are joined by a transfer bar (or drawn as one pill when they are close together), and the stations you passed through, boarded or left at are a little larger. Zoomed out, only transfer stations and the ones you have visited are shown. Zooming in names the big and visited stations first, then all of them (never on top of each other or of a more important station), with route bullets at the end of each line. The map is no longer stretched tall on a phone. The heatmap now runs from light to strong in one colour scale and draws one line per track. The new "i" button beside the zoom buttons opens a legend, including the heatmap's ride counts in heatmap mode; Back closes it. The app's controls stay dark.

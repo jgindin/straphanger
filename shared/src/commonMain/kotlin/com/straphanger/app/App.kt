@@ -1,5 +1,6 @@
 package com.straphanger.app
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -193,12 +194,16 @@ private fun rememberRidesTabHooks(
   }
 }
 
-/** The app around a given [viewModel]; tests use it to supply one with a fake clock. */
+/**
+ * The app around a given [viewModel]; tests use it to supply one with a fake clock, and may pick
+ * the light or dark theme with [darkTheme] (the phone's setting by default).
+ */
 @Composable
 internal fun App(
   viewModel: StraphangerViewModel,
   captureAccess: CaptureAccessState?,
   platform: PlatformHooks,
+  darkTheme: Boolean = isSystemInDarkTheme(),
 ) {
   LaunchedEffect(captureAccess) { captureAccess?.let { viewModel.updateCaptureAccess(it) } }
   val backStack = rememberAppBackStack()
@@ -211,7 +216,7 @@ internal fun App(
   val ridesTab = rememberRidesTabHooks(viewModel, snackbarHostState) { ridesListAtTop = it }
   BackStackHandler(backStack)
 
-  StraphangerTheme {
+  StraphangerTheme(darkTheme) {
     AppScaffold(
       activeTab = uiState.activeTab,
       pushed = backStack.top,
