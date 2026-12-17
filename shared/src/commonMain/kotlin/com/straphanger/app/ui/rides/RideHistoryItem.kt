@@ -28,9 +28,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.straphanger.app.data.gtfs.SubwayGraphEngine
 import com.straphanger.app.data.local.CompleteRideRecord
-import com.straphanger.app.ui.theme.MtaColors
 import com.straphanger.app.ui.theme.MtaRouteBullet
 import com.straphanger.app.ui.theme.Spacing
+import com.straphanger.app.ui.theme.extendedColors
 import com.straphanger.app.ui.theme.tabular
 
 /**
@@ -56,7 +56,8 @@ internal fun RideHistoryItem(
         .background(MaterialTheme.colorScheme.surfaceContainer)
         .border(
           width = 1.dp,
-          color = if (needsReview) MtaColors.Warning else MaterialTheme.colorScheme.outlineVariant,
+          color =
+            if (needsReview) extendedColors.warning else MaterialTheme.colorScheme.outlineVariant,
           shape = MaterialTheme.shapes.medium,
         )
         .clickable(role = Role.Button) { expanded = !expanded }
@@ -110,7 +111,8 @@ private fun RideDetailRow(rec: CompleteRideRecord, onEdit: () -> Unit, onDelete:
     Text(
       text = rideDetail(rec),
       color =
-        if (rec.ride.needsReview) MtaColors.Warning else MaterialTheme.colorScheme.onSurfaceVariant,
+        if (rec.ride.needsReview) extendedColors.warning
+        else MaterialTheme.colorScheme.onSurfaceVariant,
       style = MaterialTheme.typography.bodySmall,
       modifier = Modifier.weight(1f),
     )

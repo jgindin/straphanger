@@ -14,9 +14,8 @@ import com.straphanger.app.ui.theme.MapPalette
 import com.straphanger.app.ui.theme.MtaColors
 import kotlin.test.assertTrue
 import org.junit.Test
-import org.robolectric.annotation.Config
 
-/** The map's light and dark palettes, drawn in full, and its legend. */
+/** The map's light and dark palettes, chosen by the app theme and drawn in full, and its legend. */
 class MapStyleScreenTest : AppScreenTest() {
   /** How many pixels of the drawn map canvas are exactly each of [colors]. */
   private fun canvasPixels(colors: List<Color>): List<Int> {
@@ -33,12 +32,12 @@ class MapStyleScreenTest : AppScreenTest() {
   }
 
   /**
-   * Opens the map in the device's mode and checks it is drawn in [palette]: its land and water (and
-   * not [other]'s land), a ridden line in its colour, and, zoomed in, station dots in the palette's
-   * fill and names on its halo.
+   * Opens the map with the app theme dark or light as [palette] is, and checks it is drawn in
+   * [palette]: its land and water (and not [other]'s land), a ridden line in its colour, and,
+   * zoomed in, station dots in the palette's fill and names on its halo.
    */
   private fun assertMapDrawnIn(palette: MapPalette, other: MapPalette) {
-    val vm = launchApp()
+    val vm = launchApp(darkTheme = palette.isDark)
     openTab("MAP")
     composeRule.waitUntil(timeoutMillis = 5_000) { vm.uiState.value.basemap != null }
     val (land, water, otherLand) = canvasPixels(listOf(palette.land, palette.water, other.land))
@@ -72,7 +71,6 @@ class MapStyleScreenTest : AppScreenTest() {
   }
 
   @Test
-  @Config(qualifiers = "+night")
   fun inDarkModeTheMapIsTheDarkMap() {
     assertMapDrawnIn(MapPalette.Dark, MapPalette.Light)
   }

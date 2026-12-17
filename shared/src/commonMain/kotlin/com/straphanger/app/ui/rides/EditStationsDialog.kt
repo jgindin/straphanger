@@ -39,10 +39,10 @@ import com.straphanger.app.data.gtfs.SubwayGraphEngine
 import com.straphanger.app.data.gtfs.SubwayStation
 import com.straphanger.app.data.local.RideEntity
 import com.straphanger.app.data.local.RouteChoice
-import com.straphanger.app.ui.theme.MtaColors
 import com.straphanger.app.ui.theme.MtaRouteBullet
 import com.straphanger.app.ui.theme.Spacing
 import com.straphanger.app.ui.theme.confirmButtonColors
+import com.straphanger.app.ui.theme.extendedColors
 import com.straphanger.app.ui.theme.tabular
 
 /** Which end of the ride the station search is choosing. */
@@ -110,7 +110,7 @@ internal fun EditStationsDialog(
         if (failed) {
           Text(
             "No route joins those stations.",
-            color = MtaColors.Warning,
+            color = extendedColors.warning,
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.testTag("edit_stations_error"),
           )

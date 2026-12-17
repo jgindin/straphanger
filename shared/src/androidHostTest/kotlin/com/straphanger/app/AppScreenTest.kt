@@ -1,6 +1,7 @@
 package com.straphanger.app
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -127,6 +128,7 @@ abstract class AppScreenTest {
     withLicenses: Boolean = true,
     awaitNetwork: Boolean = true,
     restoration: StateRestorationTester? = null,
+    darkTheme: Boolean? = null,
   ): StraphangerViewModel {
     val content: @Composable () -> Unit = {
       App(
@@ -160,6 +162,7 @@ abstract class AppScreenTest {
                 use24Hour = use24Hour,
               ),
           ),
+        darkTheme = darkTheme ?: isSystemInDarkTheme(),
       )
     }
     if (restoration != null) restoration.setContent(content) else composeRule.setContent(content)

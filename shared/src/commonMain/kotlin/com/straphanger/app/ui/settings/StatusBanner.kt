@@ -13,8 +13,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.straphanger.app.ui.theme.MtaColors
 import com.straphanger.app.ui.theme.Spacing
+import com.straphanger.app.ui.theme.extendedColors
 
 @Composable
 internal fun StatusBanner(message: String, failure: Boolean) {
@@ -29,7 +29,7 @@ internal fun StatusBanner(message: String, failure: Boolean) {
   ) {
     Text(
       text = message,
-      color = if (failure) MtaColors.Warning else MaterialTheme.colorScheme.onSurface,
+      color = if (failure) extendedColors.warning else MaterialTheme.colorScheme.onSurface,
       style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
     )
   }

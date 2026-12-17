@@ -6,7 +6,6 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -37,6 +36,7 @@ import androidx.compose.ui.unit.IntSize
 import com.straphanger.app.data.gtfs.SubwayNetworkData
 import com.straphanger.app.ui.MapColorMode
 import com.straphanger.app.ui.StraphangerUiState
+import com.straphanger.app.ui.theme.LocalStraphangerDark
 import com.straphanger.app.ui.theme.MapPalette
 import kotlinx.coroutines.delay
 
@@ -82,7 +82,7 @@ fun SubwayMapScreen(
   onStationSelect: (String?) -> Unit,
   onStartRideFromStation: (String) -> Unit,
   onEndRideAtStation: (String) -> Unit,
-  palette: MapPalette = if (isSystemInDarkTheme()) MapPalette.Dark else MapPalette.Light,
+  palette: MapPalette = if (LocalStraphangerDark.current) MapPalette.Dark else MapPalette.Light,
 ) {
   val projectedGeometry = remember(network) { projectGeometry(network) }
   val basemapPaths = remember(uiState.basemap) { uiState.basemap?.let(::BasemapPaths) }

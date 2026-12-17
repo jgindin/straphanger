@@ -15,10 +15,12 @@ private const val BOARDED_OR_EXITED_RADIUS = 1f
 private const val THIN_OUTLINE = 0.18f
 private const val THICK_OUTLINE = 0.25f
 private const val SELECTED_RING = 0.5f
+private const val SELECTED_RING_CASING = 0.15f
 
 /**
  * How a station was visited. The dot grows with the visit: a plain stop, a transfer hub, a station
- * passed through, one boarded at or left at; the selected one adds a gold ring.
+ * passed through, one boarded at or left at; the selected one adds a gold ring, edged in
+ * [MapPalette.selectedRingCasing] where the map has one.
  */
 internal data class StationVisit(
   val isVisited: Boolean,
@@ -47,6 +49,10 @@ internal data class StationVisit(
     val emphasised = isVisited || isBoardedOrExited || isSelected
     val outline = width * if (emphasised) THICK_OUTLINE else THIN_OUTLINE
     if (isSelected) {
+      palette.selectedRingCasing?.let { casing ->
+        val ringOuter = outer + (SELECTED_RING + SELECTED_RING_CASING) * width
+        scope.drawCircle(casing, radius = ringOuter, center = center)
+      }
       scope.drawCircle(
         MtaColors.AccentGold,
         radius = outer + SELECTED_RING * width,
