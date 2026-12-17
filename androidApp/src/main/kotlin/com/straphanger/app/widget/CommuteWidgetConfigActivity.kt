@@ -3,13 +3,10 @@ package com.straphanger.app.widget
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Intent
-import android.graphics.Color
 import android.os.Bundle
 import android.text.format.DateFormat
 import androidx.activity.ComponentActivity
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.lifecycle.lifecycleScope
@@ -18,6 +15,7 @@ import com.straphanger.app.capture.CaptureRuntimeHolder
 import com.straphanger.app.commute.CommuteAlertsHolder
 import com.straphanger.app.data.commute.StationComplex
 import com.straphanger.app.data.commute.stationComplexes
+import com.straphanger.app.followSystemBars
 import com.straphanger.app.ui.widget.WidgetCommutePicker
 import kotlinx.coroutines.launch
 
@@ -27,11 +25,7 @@ import kotlinx.coroutines.launch
  */
 class CommuteWidgetConfigActivity : ComponentActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
-    // The app is always dark, so the system bar icons are always light.
-    enableEdgeToEdge(
-      statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
-      navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
-    )
+    followSystemBars(followChanges = false)
     super.onCreate(savedInstanceState)
     setResult(RESULT_CANCELED)
     val widgetId =

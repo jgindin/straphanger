@@ -44,8 +44,8 @@ import com.straphanger.app.data.realtime.RealtimeSnapshot
 import com.straphanger.app.data.realtime.ServiceAlert
 import com.straphanger.app.ui.CardTitle
 import com.straphanger.app.ui.SectionCard
-import com.straphanger.app.ui.theme.MtaColors
 import com.straphanger.app.ui.theme.MtaRouteBullet
+import com.straphanger.app.ui.theme.extendedColors
 import com.straphanger.app.ui.theme.tabular
 import org.jetbrains.compose.resources.painterResource
 import straphanger.shared.generated.resources.Res
@@ -287,7 +287,8 @@ private fun FreshnessLine(state: StatusState, now: Long, onRefresh: () -> Unit) 
   ) {
     Text(
       message,
-      color = if (failed != null) MtaColors.Warning else MaterialTheme.colorScheme.onSurfaceVariant,
+      color =
+        if (failed != null) extendedColors.warning else MaterialTheme.colorScheme.onSurfaceVariant,
       style = MaterialTheme.typography.bodySmall.tabular(),
       modifier = Modifier.weight(1f).testTag("status_freshness"),
     )

@@ -30,10 +30,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.straphanger.app.data.gtfs.SubwayStation
 import com.straphanger.app.domain.stats.SubwayStatsSnapshot
-import com.straphanger.app.ui.theme.MtaColors
 import com.straphanger.app.ui.theme.MtaRouteBullet
 import com.straphanger.app.ui.theme.Spacing
 import com.straphanger.app.ui.theme.confirmButtonColors
+import com.straphanger.app.ui.theme.extendedColors
 import com.straphanger.app.ui.theme.primaryButtonColors
 import org.jetbrains.compose.resources.painterResource
 import straphanger.shared.generated.resources.Res
@@ -86,7 +86,8 @@ internal fun BoxScope.StationDetailSheet(
             isStopped -> "Status: Stopped Through on a train"
             else -> "Status: Unvisited station"
           },
-        color = if (isStopped) MtaColors.Success else MaterialTheme.colorScheme.onSurfaceVariant,
+        color =
+          if (isStopped) extendedColors.success else MaterialTheme.colorScheme.onSurfaceVariant,
         style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
       )
       Spacer(modifier = Modifier.height(Spacing.md))

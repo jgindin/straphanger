@@ -8,10 +8,10 @@ private const val PALE_LUMINANCE = 0.35f
 
 /**
  * The colours of the map canvas, in the visual language of the MTA's printed map: a light "paper"
- * map in light mode and the same idea in dark tones in dark mode. The app's chrome (controls,
- * chips, sheets) stays in the dark app theme; only the canvas follows the system's dark setting.
- * Line colours are the official MTA colours in both; [lineColor] only lightens the dark blues on
- * the dark map, and [lineCasing] gives the pale lines (yellow, grey) a thin edge on the paper map.
+ * map in light mode and the same idea in dark tones in dark mode, following the app theme (and so
+ * the phone's light or dark setting) like the controls, chips and sheets drawn over it. Line
+ * colours are the official MTA colours in both; [lineColor] only lightens the dark blues on the
+ * dark map, and [lineCasing] gives the pale lines (yellow, grey) a thin edge on the paper map.
  */
 data class MapPalette(
   val isDark: Boolean,
@@ -46,6 +46,11 @@ data class MapPalette(
   val lineCasing: Color?,
   /** A thinner edge under the pale lines (yellow, grey, light green) not yet ridden, or null. */
   val unriddenCasing: Color?,
+  /**
+   * A thin dark edge around the selected station's gold ring, or null: the gold alone is about
+   * 1.3:1 on the paper land, so the paper map edges it.
+   */
+  val selectedRingCasing: Color? = null,
 ) {
   /** True for the pale line colours that need [unriddenCasing]: N Q R W, L and G. */
   fun isPale(line: Color): Boolean = line.luminance() > PALE_LUMINANCE
@@ -89,6 +94,7 @@ data class MapPalette(
           listOf(Color(0xFFE8A33D), Color(0xFFE0602A), Color(0xFFC0262D), Color(0xFF6A1B5A)),
         lineCasing = Color(0x66000000),
         unriddenCasing = Color(0x66000000),
+        selectedRingCasing = Color(0xFF1A1A1A),
       )
 
     /** The dark map: charcoal land, deep navy water, white stations with a dark outline. */

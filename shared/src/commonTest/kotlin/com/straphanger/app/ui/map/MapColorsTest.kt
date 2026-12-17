@@ -59,6 +59,9 @@ class MapColorsTest {
       assertEquals(4, colors.toSet().size)
       for (color in colors) assertTrue(readable(color, palette.land, palette), "$color")
       assertEquals(palette.heatmapUnridden, palette.heatmapColor(0))
+      // Track not yet ridden is faded but still visible on the land.
+      val unridden = contrast(palette.faded(palette.heatmapUnridden), palette.land)
+      assertTrue(unridden >= 1.6f, "heatmap unridden on dark=${palette.isDark}: $unridden")
       assertEquals(palette.heatmap[1], palette.heatmapColor(3))
       assertEquals(palette.heatmap[2], palette.heatmapColor(5))
       assertEquals(palette.heatmap[3], palette.heatmapColor(40))
@@ -134,5 +137,18 @@ class MapColorsTest {
     }
     assertTrue(MapPalette.Light.land.luminance() > MapPalette.Light.water.luminance())
     assertTrue(MapPalette.Dark.land.luminance() < 0.05f)
+  }
+
+  /** The selected station's gold ring reaches 3:1 against the land, by itself or by its edge. */
+  @Test
+  fun theSelectedRingStandsOutOnBothMaps() {
+    for (palette in palettes) {
+      val gold = MtaColors.AccentGold
+      val casing = palette.selectedRingCasing
+      val onLand =
+        if (casing == null) contrast(gold, palette.land)
+        else minOf(contrast(casing, palette.land), contrast(casing, gold))
+      assertTrue(onLand >= 3f, "selected ring on dark=${palette.isDark}: $onLand")
+    }
   }
 }

@@ -1,12 +1,15 @@
 package com.straphanger.app.ui.theme
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 /**
@@ -45,21 +48,67 @@ internal val StraphangerColorScheme =
     onErrorContainer = Color(0xFFFFDAD6),
   )
 
+/**
+ * The app's light Material colour scheme, calm like the paper map: warm off-white backgrounds,
+ * white cards, grey-blue outlines and near-black text. MTA blue `primary` for text buttons, links
+ * and selections, a light blue `primaryContainer` with dark blue text, and a darkened gold
+ * `tertiary` for highlights only.
+ */
+internal val StraphangerLightColorScheme =
+  lightColorScheme(
+    background = Color(0xFFF7F4ED),
+    onBackground = Color(0xFF15181E),
+    surface = Color(0xFFF7F4ED),
+    onSurface = Color(0xFF15181E),
+    surfaceVariant = Color(0xFFE4E7EE),
+    onSurfaceVariant = Color(0xFF4A5568),
+    surfaceContainerLowest = Color.White,
+    surfaceContainerLow = Color(0xFFFBF9F4),
+    surfaceContainer = Color.White,
+    surfaceContainerHigh = Color(0xFFEEF0F4),
+    surfaceContainerHighest = Color(0xFFE4E7EE),
+    outline = Color(0xFF7A8699),
+    outlineVariant = Color(0xFFD3D9E3),
+    primary = Color(0xFF0039A6),
+    onPrimary = Color.White,
+    primaryContainer = Color(0xFFDCE6FA),
+    onPrimaryContainer = Color(0xFF00205E),
+    secondary = Color(0xFF4A5568),
+    onSecondary = Color.White,
+    secondaryContainer = Color(0xFFE4E7EE),
+    onSecondaryContainer = Color(0xFF15181E),
+    tertiary = Color(0xFF8A6A00),
+    onTertiary = Color.White,
+    error = Color(0xFFBA1A1A),
+    onError = Color.White,
+    errorContainer = Color(0xFFFFDAD6),
+    onErrorContainer = Color(0xFF410002),
+  )
+
+/** True while the dark scheme is in use; the map picks its palette from it. */
+internal val LocalStraphangerDark = staticCompositionLocalOf { true }
+
+/** The app's theme: dark or light as the phone is set, unless [darkTheme] says otherwise. */
 @Composable
-internal fun StraphangerTheme(content: @Composable () -> Unit) {
+internal fun StraphangerTheme(
+  darkTheme: Boolean = isSystemInDarkTheme(),
+  content: @Composable () -> Unit,
+) {
   MaterialTheme(
-    colorScheme = StraphangerColorScheme,
+    colorScheme = if (darkTheme) StraphangerColorScheme else StraphangerLightColorScheme,
     typography = StraphangerTypography,
     shapes = StraphangerShapes,
   ) {
     CompositionLocalProvider(
       LocalContentColor provides MaterialTheme.colorScheme.onSurface,
+      LocalStraphangerDark provides darkTheme,
+      LocalExtendedColors provides if (darkTheme) ExtendedColors.Dark else ExtendedColors.Light,
       content = content,
     )
   }
 }
 
-/** A main action: MTA blue with white text. */
+/** A main action: MTA blue with white text on dark, light blue with dark blue text on light. */
 @Composable
 internal fun primaryButtonColors(): ButtonColors =
   ButtonDefaults.buttonColors(
@@ -80,5 +129,5 @@ internal fun quietButtonColors(): ButtonColors =
 internal fun confirmButtonColors(): ButtonColors =
   ButtonDefaults.buttonColors(
     containerColor = MtaColors.ActionGreen,
-    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+    contentColor = Color.White,
   )

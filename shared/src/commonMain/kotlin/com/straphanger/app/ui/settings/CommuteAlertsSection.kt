@@ -9,7 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import com.straphanger.app.ui.status.CommuteControls
-import com.straphanger.app.ui.theme.MtaColors
+import com.straphanger.app.ui.theme.extendedColors
 import org.jetbrains.compose.resources.painterResource
 import straphanger.shared.generated.resources.Res
 import straphanger.shared.generated.resources.ic_warning
@@ -58,7 +58,7 @@ private fun PermissionRow(
           Icon(
             painterResource(Res.drawable.ic_warning),
             contentDescription = "Needs attention",
-            tint = MtaColors.Warning,
+            tint = extendedColors.warning,
             modifier = Modifier.testTag("${testTag}_warning"),
           )
         }

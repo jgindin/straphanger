@@ -32,8 +32,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.straphanger.app.data.local.CompleteRideRecord
-import com.straphanger.app.ui.theme.MtaColors
 import com.straphanger.app.ui.theme.Spacing
+import com.straphanger.app.ui.theme.extendedColors
 import kotlinx.coroutines.launch
 
 /**
@@ -172,7 +172,7 @@ private fun HighlightedWhenOpenedFromNotification(
   }
   Box(
     modifier =
-      Modifier.border(2.dp, MtaColors.Success, MaterialTheme.shapes.medium)
+      Modifier.border(2.dp, extendedColors.success, MaterialTheme.shapes.medium)
         .padding(2.dp)
         .testTag("ride_row_highlighted"),
   ) {

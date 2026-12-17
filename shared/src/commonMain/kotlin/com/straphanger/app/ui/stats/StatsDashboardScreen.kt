@@ -46,6 +46,7 @@ import com.straphanger.app.ui.countOf
 import com.straphanger.app.ui.theme.MtaColors
 import com.straphanger.app.ui.theme.MtaRouteBullet
 import com.straphanger.app.ui.theme.Spacing
+import com.straphanger.app.ui.theme.extendedColors
 import com.straphanger.app.ui.theme.tabular
 import org.jetbrains.compose.resources.painterResource
 import straphanger.shared.generated.resources.Res
@@ -316,7 +317,7 @@ private fun AchievementRow(ach: SubwayAchievement) {
       Modifier.fillMaxWidth()
         .clip(MaterialTheme.shapes.small)
         .background(
-          if (ach.isUnlocked) MtaColors.SuccessContainer
+          if (ach.isUnlocked) extendedColors.successContainer
           else MaterialTheme.colorScheme.surfaceContainerHigh,
         )
         .padding(10.dp)
@@ -332,13 +333,14 @@ private fun AchievementRow(ach: SubwayAchievement) {
           Icon(
             painterResource(Res.drawable.ic_check),
             contentDescription = null,
-            tint = MtaColors.Success,
+            tint = extendedColors.success,
             modifier = Modifier.padding(end = Spacing.xs).size(18.dp),
           )
         }
         Text(
           text = ach.title,
-          color = if (ach.isUnlocked) MtaColors.Success else MaterialTheme.colorScheme.onSurface,
+          color =
+            if (ach.isUnlocked) extendedColors.success else MaterialTheme.colorScheme.onSurface,
           style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
         )
       }
@@ -351,7 +353,8 @@ private fun AchievementRow(ach: SubwayAchievement) {
     Spacer(modifier = Modifier.width(8.dp))
     Text(
       text = "${ach.currentValue.toInt()}/${ach.targetValue.toInt()}",
-      color = if (ach.isUnlocked) MtaColors.Success else MaterialTheme.colorScheme.onSurfaceVariant,
+      color =
+        if (ach.isUnlocked) extendedColors.success else MaterialTheme.colorScheme.onSurfaceVariant,
       style = MaterialTheme.typography.labelLarge.tabular(),
     )
   }
