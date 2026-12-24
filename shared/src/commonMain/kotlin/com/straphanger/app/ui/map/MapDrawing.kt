@@ -60,12 +60,10 @@ private fun DrawScope.drawBasemap(
   palette: MapPalette,
 ) {
   drawRect(palette.water)
-  withTransform(
-    {
-      translate(viewport.pan.x, viewport.pan.y)
-      scale(viewport.scale, viewport.scale, pivot = Offset.Zero)
-    },
-  ) {
+  withTransform({
+    translate(viewport.pan.x, viewport.pan.y)
+    scale(viewport.scale, viewport.scale, pivot = Offset.Zero)
+  }) {
     drawPath(basemap.land, palette.land)
     drawPath(basemap.parks, palette.park)
   }
