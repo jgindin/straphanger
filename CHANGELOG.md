@@ -3,6 +3,10 @@
 Newest first. The version matches `version.properties`. The Play release notes for each version go
 in `androidApp/src/main/play/release-notes/en-US/default.txt` (500 characters at most).
 
+## 0.48 (not yet released)
+
+- No visible changes. Updated Kotlin to 2.5.0, Compose Multiplatform to 1.13.0 (the app now compiles against Android API 37.1), androidx Compose to 1.13.0, kotlinx-datetime to 0.9.0, ktor to 3.6.3 and ktfmt to 0.29.0.
+
 ## 0.42 (not yet released)
 
 - The app follows your phone's light or dark setting. In light mode every screen is light, calm like the paper map: warm off-white backgrounds, white cards and near-black text, with MTA blue for buttons, links and selections. The map's controls, chips, legend and station sheet are light on the light map, and the status and navigation bar icons turn dark to match. Dark mode looks as before.
