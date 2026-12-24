@@ -12,7 +12,12 @@ plugins {
 kotlin {
   android {
     namespace = "com.straphanger.shared"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdk {
+      version =
+        release(libs.versions.android.compileSdk.get().toInt()) {
+          minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+        }
+    }
     minSdk = libs.versions.android.minSdk.get().toInt()
 
     // Required so Compose resources (composeResources/files/...) are packaged.
