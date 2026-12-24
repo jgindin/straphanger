@@ -1,5 +1,7 @@
 [versions]
-# 15.3.0 is built against Compose Multiplatform 1.12.1 and Kotlin 2.4.21, matching compose-multiplatform and kotlin below.
+# 15.3.0 (latest stable) is built against Compose Multiplatform 1.12.1 and Kotlin 2.4.21, one minor
+# behind compose-multiplatform and kotlin below; it builds and passes tests with them. Prefer a
+# release built against the current pair once one ships.
 aboutlibraries = "15.3.0"
 agp = "9.5.3"
 android-compileSdk = "37"
