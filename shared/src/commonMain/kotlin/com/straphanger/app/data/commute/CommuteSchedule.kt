@@ -8,7 +8,7 @@ import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
-import kotlinx.datetime.offsetAt
+import kotlinx.datetime.offsetIn
 import kotlinx.datetime.plus
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
@@ -38,9 +38,9 @@ internal fun resolveLocal(local: LocalDateTime, zone: TimeZone): Long {
   val resolved = local.toInstant(zone)
   val shift = resolved.toLocalDateTime(zone).toInstant(TimeZone.UTC) - local.toInstant(TimeZone.UTC)
   var instant = resolved - shift
-  val before = zone.offsetAt(instant)
+  val before = instant.offsetIn(zone)
   if (shift != Duration.ZERO) {
-    while (zone.offsetAt(instant) == before) instant += 1.minutes
+    while (instant.offsetIn(zone) == before) instant += 1.minutes
   } else {
     instant = resolved
   }
